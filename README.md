@@ -122,7 +122,7 @@ rm -rf hardware/xiaomi
 git clone --depth 1 -b lineage-24.0 https://github.com/LineageOS/android_hardware_xiaomi hardware/xiaomi
 
 rm -rf hardware/dolby
-git clone --depth 1 https://github.com/WibuRachSapphireTree/hardware_dolby hardware/dolby
+git clone --depth 1 -b 16 https://github.com/WibuRachSapphireTree/hardware_dolby hardware/dolby
 
 rm -rf device/xiaomi/miuicamera-sapphire
 git clone --depth 1 -b lineage-24.0 https://github.com/WibuRachSapphireTree/device_xiaomi_miuicamera-sapphire device/xiaomi/miuicamera-sapphire
@@ -175,9 +175,9 @@ Extract the zip inside `vendor/`:
 
 ```bash
 cd ~/evolution/vendor
-curl -sL -o Keys.zip https://raw.githubusercontent.com/Huy7684/Keys-for-unofficial-rom/main/Keys.zip
-unzip -o Keys.zip
-rm Keys.zip
+curl -sL -o lineage-priv.zip https://raw.githubusercontent.com/Huy7684/Keys-for-unofficial-rom/main/lineage-priv.zip
+unzip -o lineage-priv.zip
+rm lineage-priv.zip
 cd ~/evolution
 ```
 
@@ -188,28 +188,7 @@ ls -l vendor/lineage-priv/keys/keys.mk
 
 ---
 
-## 5. [Optional] NFC Patch (FixNFC)
-
-If your device is the NFC variant (`sapphiren`) or you experience NFC initialization issues, apply the automated patch from [WibuRachSapphireTree/FixNFC](https://github.com/WibuRachSapphireTree/FixNFC):
-
-```bash
-cd ~
-git clone https://github.com/WibuRachSapphireTree/FixNFC.git
-cd FixNFC
-chmod +x FixNFC.sh
-
-# Preview changes without modifying anything
-./FixNFC.sh --check ~/evolution
-
-# Apply changes to your source tree (do NOT run with sudo)
-./FixNFC.sh ~/evolution
-
-cd ~/evolution
-```
-
----
-
-## 6. Building
+## 5. Building
 
 Set up the environment:
 ```bash
